@@ -14,11 +14,12 @@ export default function findChords(notes: Note[], maxFret: Fret = lastFret): Fin
   for (let guitarString: number = 1; guitarString < standardTuning.length; guitarString++) {
     let firstKnownFret: number = ((12 - standardTuning[guitarString]) + targetNote) % 12;
 
-    for (let fret: number = firstKnownFret; fret <= lastFret; fret += 12) {
+    for (let fret: number = firstKnownFret; fret <= maxFret; fret += 12) {
       results.push([guitarString, fret]);
     }
   }
-  console.log(results);
+
+  // console.log(results);
 
   return results;
 }
