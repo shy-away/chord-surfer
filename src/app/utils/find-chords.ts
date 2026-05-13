@@ -7,7 +7,7 @@ import { Fret, lastFret } from '../types/fret';
  */
 const standardTuning = [0, 4, 11, 7, 2, 9, 4];
 
-export default function findChords(notes: Note[], maxFret: Fret = lastFret): Finger[] {
+export default function findChords(notes: Note[], maxFret: Fret = lastFret): Array<Finger[]> {
   const results: Finger[] = [];
   const targetNote = notes[0];
 
@@ -21,5 +21,5 @@ export default function findChords(notes: Note[], maxFret: Fret = lastFret): Fin
 
   // console.log(results);
 
-  return results;
+  return [results];
 }

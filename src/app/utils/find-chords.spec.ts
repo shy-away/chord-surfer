@@ -15,7 +15,7 @@ describe('findChords()', () => {
   describe('single-note inputs', () => {
     const shouldContainTarget = (note: Note, target: Finger) => {
       expect(
-        findChords([note]).some((pair) => pair[0] === target[0] && pair[1] === target[1]),
+        findChords([note])[0].some((pair) => pair[0] === target[0] && pair[1] === target[1]),
       ).toBeTruthy();
     };
 
@@ -26,7 +26,7 @@ describe('findChords()', () => {
     };
 
     const shouldContainOnlySpecifiedTargets = (note: Note, targets: Finger[], maxFret?: Fret) => {
-      expect(findChords([note], maxFret).sort()).toEqual(targets.sort());
+      expect(findChords([note], maxFret)[0].sort()).toEqual(targets.sort());
     };
 
     describe('input: C', () => {
@@ -104,7 +104,6 @@ describe('findChords()', () => {
           [1, 12],
         ]);
       });
-
       
       it('should only contain all possible ways to play E up to fret 5', () => {
         shouldContainOnlySpecifiedTargets(
