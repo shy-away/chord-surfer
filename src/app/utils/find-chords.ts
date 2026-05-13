@@ -9,12 +9,19 @@ const standardTuning = [0, 4, 11, 7, 2, 9, 4];
 
 export default function findChords(notes: Note[], maxFret: Fret = lastFret): Finger[] {
   const results: Finger[] = [];
-  
-  for (let i: number = 1; i < standardTuning.length; i++) {
-    for (let j: number = 12 - standardTuning[i]; j <= lastFret; j += 12) {
-      results.push([i, j]);
+  const targetNote = notes[0];
+
+  for (let guitarString: number = 1; guitarString < standardTuning.length; guitarString++) {
+    let firstKnownFret = 0;
+    while ((firstKnownFret + standardTuning[guitarString]) % 12 !== targetNote) {
+      firstKnownFret++;
+    }
+
+    for (let fret: number = firstKnownFret; fret <= lastFret; fret += 12) {
+      results.push([guitarString, fret]);
     }
   }
+  console.log(results);
 
   return results;
 }
