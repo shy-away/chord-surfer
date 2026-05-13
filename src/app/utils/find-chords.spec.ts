@@ -23,6 +23,10 @@ describe('findChords()', () => {
         shouldContainTarget(note, target);
       }
     };
+    
+    const shouldContainOnlySpecifiedTargets = (note: Note, targets: Finger[]) => {
+      expect(findChords([note]).sort()).toEqual(targets.sort());
+    };
 
     describe('input: C', () => {
       const noteC: Note = 0;
@@ -42,8 +46,8 @@ describe('findChords()', () => {
         ]);
       });
 
-      it('should contain all possible ways to play C', () => {
-        shouldContainMultipleTargets(noteC, [
+      it('should only contain all possible ways to play C', () => {
+        shouldContainOnlySpecifiedTargets(noteC, [
           [6, 8],
           [5, 3],
           [5, 15],
@@ -74,8 +78,8 @@ describe('findChords()', () => {
         ]);
       });
 
-      it('should contain all possible ways to play E', () => {
-        shouldContainMultipleTargets(noteE, [
+      it('should only contain all possible ways to play E', () => {
+        shouldContainOnlySpecifiedTargets(noteE, [
           [6, 0],
           [6, 12],
           [5, 7],
