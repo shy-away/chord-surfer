@@ -12,18 +12,18 @@ describe('findChords()', () => {
 
   describe('single-note results', () => {
     describe('input: C', () => {
-      it('should contain [5, 3]', () => {
-        const target: Finger = [5, 3];
+      const shouldContainTarget = (target: Finger) => {
         expect(
           findChords([0]).some((pair) => pair[0] === target[0] && pair[1] === target[1]),
         ).toBeTruthy();
+      };
+
+      it('should contain [5, 3]', () => {
+        shouldContainTarget([5, 3]);
       });
 
       it('should contain [6, 8]', () => {
-        const target: Finger = [6, 8];
-        expect(
-          findChords([0]).some((pair) => pair[0] === target[0] && pair[1] === target[1]),
-        ).toBeTruthy();
+        shouldContainTarget([6, 8]);
       });
     });
   });
