@@ -40,6 +40,19 @@ describe('findChords()', () => {
           [6, 8],
         ]);
       });
+
+      it('should contain all possible ways to play C', () => {
+        shouldContainMultipleTargets([
+          [6, 8],
+          [5, 3],
+          [5, 15],
+          [4, 10],
+          [3, 5],
+          [2, 1],
+          [2, 13],
+          [1, 8],
+        ]);
+      })
     });
   });
 });
