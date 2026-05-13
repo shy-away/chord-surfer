@@ -1,6 +1,7 @@
 import { Finger } from 'svguitar';
 import findChords from './find-chords';
 import { Note } from '../types/note';
+import { Fret } from '../types/fret';
 
 describe('findChords()', () => {
   it('should exist', () => {
@@ -23,9 +24,9 @@ describe('findChords()', () => {
         shouldContainTarget(note, target);
       }
     };
-    
-    const shouldContainOnlySpecifiedTargets = (note: Note, targets: Finger[]) => {
-      expect(findChords([note]).sort()).toEqual(targets.sort());
+
+    const shouldContainOnlySpecifiedTargets = (note: Note, targets: Finger[], maxFret?: Fret) => {
+      expect(findChords([note], maxFret).sort()).toEqual(targets.sort());
     };
 
     describe('input: C', () => {
@@ -57,6 +58,18 @@ describe('findChords()', () => {
           [2, 13],
           [1, 8],
         ]);
+      });
+
+      it('should only contain all possible ways to play C up to fret 5', () => {
+        shouldContainOnlySpecifiedTargets(
+          noteC,
+          [
+            [5, 3],
+            [3, 5],
+            [2, 1],
+          ],
+          5,
+        );
       });
     });
 
@@ -90,6 +103,20 @@ describe('findChords()', () => {
           [1, 0],
           [1, 12],
         ]);
+      });
+
+      
+      it('should only contain all possible ways to play E up to fret 5', () => {
+        shouldContainOnlySpecifiedTargets(
+          noteE,
+          [
+            [1, 0],
+            [2, 5],
+            [4, 2],
+            [6, 0],
+          ],
+          5,
+        );
       });
     });
   });
