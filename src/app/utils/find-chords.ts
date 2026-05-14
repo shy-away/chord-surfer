@@ -3,6 +3,7 @@ import { Note } from '../types/note';
 import { Fret, lastFret } from '../types/fret';
 import standardTuning from './standard-tuning';
 import getNote from './get-note';
+import getMinMaxFrets from './get-min-max-frets';
 
 const maxStretch: number = 3;
 
@@ -39,23 +40,7 @@ export default function findChords(notes: Note[], maxFret: Fret = lastFret): Arr
     }
 
     // calculate boundaries of next fret
-    const minMaxFrets: number[] = currentCandidates.reduce(
-      (acc: number[], e: Finger) => {
-        const currentFret: number = e[1] as number;
-
-        if (currentFret > acc[1]) {
-          acc[1] = currentFret;
-        }
-
-        // don't count open strings when calculating stretch
-        if (currentFret !== 0 && currentFret < acc[0]) {
-          acc[0] = currentFret;
-        }
-
-        return acc;
-      },
-      [lastFret, 0],
-    );
+    const minMaxFrets: number[] = getMinMaxFrets(currentCandidates);
 
     const currentStretch: number = Math.max(0, minMaxFrets[1] - minMaxFrets[0]);
     const currentAvailableStretch = maxStretch - currentStretch;
