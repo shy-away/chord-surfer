@@ -2,6 +2,7 @@ import { Finger } from 'svguitar';
 import findChords from './find-chords';
 import { Note } from '../types/note';
 import { Fret } from '../types/fret';
+import getNote from './get-note';
 
 describe('findChords()', () => {
   it('should exist', () => {
@@ -18,7 +19,7 @@ describe('findChords()', () => {
         findChords([note]).some((chord: Finger[]) => {
           return chord.some((finger: Finger) => finger[0] === target[0] && finger[1] === target[1]);
         }),
-      ).toBeTruthy();
+      ).toBeTrue();
     };
 
     const shouldContainMultipleTargets = (note: Note, targets: Finger[]) => {
@@ -125,6 +126,40 @@ describe('findChords()', () => {
           5,
         );
       });
+    });
+  });
+
+  describe('multi-note inputs', () => {
+    const containsOnlySpecifiedNotes = (notes: Note[]) => {
+      const results: Array<Finger[]> = findChords(notes);
+
+      for (const chord of results) {
+        const notesOfChord: Note[] = chord.map((e) => {
+          return getNote(e);
+        });
+
+        expect(notesOfChord.length === notes.length).toBeTrue();
+
+        for (const note of notes) {
+          expect(notesOfChord.includes(note)).toBeTrue();
+        }
+      }
+    };
+
+    it("[0, 4] should return pairs of only C's and E's", () => {
+      containsOnlySpecifiedNotes([0, 4]);
+    });
+
+    it("[0, 4, 7] should return triples of only C's, E's, and G's", () => {
+      containsOnlySpecifiedNotes([0, 4, 7]);
+    });
+
+    it("[4, 10, 2, 7, 6] (Em9b5)", () => {
+      containsOnlySpecifiedNotes([4, 10, 2, 7, 6]);
+    });
+
+    it("[1, 5, 8, 10, 0, 3] (C#maj9add6)", () => {
+      containsOnlySpecifiedNotes([1, 5, 8, 10, 0, 3]);
     });
   });
 });
