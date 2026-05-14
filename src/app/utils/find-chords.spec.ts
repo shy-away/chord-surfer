@@ -130,10 +130,12 @@ describe('findChords()', () => {
   });
 
   describe('multi-note inputs', () => {
-    const containsOnlySpecifiedNotes = (notes: Note[]) => {
-      const results: Array<Finger[]> = findChords(notes);
+    const containsOnlySpecifiedNotes = (notes: Note[], maxFret?: Fret) => {
+      const results: Array<Finger[]> = findChords(notes, maxFret);
 
       for (const chord of results) {
+        if (maxFret) expect(chord.every((e) => (e[1] as Fret) <= maxFret));
+
         const notesOfChord: Note[] = chord.map((e) => {
           return getNote(e);
         });
@@ -154,12 +156,16 @@ describe('findChords()', () => {
       containsOnlySpecifiedNotes([0, 4, 7]);
     });
 
-    it("[4, 10, 2, 7, 6] (Em9b5)", () => {
+    it('[4, 10, 2, 7, 6] (Em9b5)', () => {
       containsOnlySpecifiedNotes([4, 10, 2, 7, 6]);
     });
 
-    it("[1, 5, 8, 10, 0, 3] (C#maj9add6)", () => {
+    it('[1, 5, 8, 10, 0, 3] (C#maj9add6)', () => {
       containsOnlySpecifiedNotes([1, 5, 8, 10, 0, 3]);
+    });
+
+    it('[0, 4, 7] (Cmaj) below fret 3', () => {
+      containsOnlySpecifiedNotes([0, 4, 7], 3);
     });
   });
 });
