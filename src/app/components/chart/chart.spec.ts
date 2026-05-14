@@ -12,6 +12,7 @@ describe('Chart', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(Chart);
+    fixture.componentRef.setInput('notes', [[1, 1]]);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
