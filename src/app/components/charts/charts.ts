@@ -1,5 +1,4 @@
 import { Component, input } from '@angular/core';
-import { Note } from '../../types/note';
 import { Chart } from '../chart/chart';
 import { Finger } from 'svguitar';
 
@@ -8,26 +7,43 @@ import { Finger } from 'svguitar';
   imports: [Chart],
   template: `
     <div>
-      <div>Results: {{ chords().length }}</div>
+      <div id="results">{{ chords().length }}
+        @if (chords().length !== 1) {
+          results
+        } @else {
+          result
+        }
+      </div>
       <div id="chartContainer">
-        @for (chord of chords(); track $index) {
+        @for (chord of chords(); track chord.toString()) {
           <app-chart class="chart" [notes]="chord" />
         }
       </div>
     </div>
   `,
   styles: `
+    #results {
+      text-align: center;
+    }
+
     #chartContainer {
-      width: 95%;
+      width: calc(100% - 20px);
       margin: 1rem auto;
-      padding: 10px;
+      padding: 0 15px 30px 5px;
       display: flex;
-      justify-content: space-between;
+      justify-content: space-around;
       flex-wrap: wrap;
 
+      height: calc(100vh - 380px);
+      overflow-y: scroll;
+
+      border-top: 5px solid var(--mat-sys-primary-fixed-dim);
+
       > .chart {
-        min-width: 30%;
-        max-width: 30%;
+        flex: 1;
+        min-width: max(20%, 150px);
+        max-width: 33.33%;
+        margin-top: 5%;
       }
     }
   `,

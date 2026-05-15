@@ -1,6 +1,5 @@
-import { Component, ElementRef, input, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, input, ViewChild } from '@angular/core';
 import { Finger, SVGuitarChord } from 'svguitar';
-import { lastFret } from '../../types/fret';
 import getMinMaxFrets from '../../utils/get-min-max-frets';
 
 const repositionFretThreshhold = 4;
@@ -8,17 +7,19 @@ const repositionFretThreshhold = 4;
 @Component({
   selector: 'app-chart',
   imports: [],
-  template: `
-    <div>{{ this.notes() }}</div>
-    <div #chartDiv></div>
-  `,
+  template: ` <div #chartDiv></div> `,
   styles: ``,
 })
 export class Chart {
   notes = input.required<Finger[]>();
   @ViewChild('chartDiv') chartDiv!: ElementRef<HTMLDivElement>;
+  private svg: SVGuitarChord | null = null;
 
   ngAfterViewInit() {
+    this.renderChart();
+  }
+
+  private renderChart() {
     const minMaxFrets: number[] = getMinMaxFrets(this.notes());
 
     let position = minMaxFrets[1] > repositionFretThreshhold ? minMaxFrets[0] : 1;
@@ -48,14 +49,20 @@ export class Chart {
 
     // console.log(this.notes(), minFret);
 
-    new SVGuitarChord(this.chartDiv.nativeElement)
+    this.svg = new SVGuitarChord(this.chartDiv.nativeElement)
       .chord({
         barres: [],
         fingers,
       })
       .configure({
         position,
-      })
-      .draw();
+        frets: repositionFretThreshhold,
+      });
+
+    this.svg.draw();
+  }
+
+  ngOnDestroy() {
+    this.svg = null;
   }
 }
