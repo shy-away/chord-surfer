@@ -1,6 +1,6 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, inject, Output } from '@angular/core';
 import { Note } from '../../types/note';
-import { debounceTime, Subject, Subscription } from 'rxjs';
+import { debounceTime, Subject } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 interface PianoKey {
@@ -113,16 +113,14 @@ export class InputNotes {
   @Output() selectedNotesEmitter = new EventEmitter<Note[]>();
 
   private calculationTrigger = new Subject<void>();
-  private sub!: Subscription;
+  private destroyRef = inject(DestroyRef);
 
   ngOnInit() {
-    this.sub = this.calculationTrigger.pipe(debounceTime(500)).subscribe(() => {
-      this.sendSelectedNotes();
-    });
-  }
-
-  ngOnDestroy() {
-    this.sub.unsubscribe();
+    this.calculationTrigger
+      .pipe(debounceTime(500), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.sendSelectedNotes();
+      });
   }
 
   togglePitch(pitch: Note) {
@@ -137,7 +135,7 @@ export class InputNotes {
     this.calculationTrigger.next();
   }
 
-  sendSelectedNotes() {
+  private sendSelectedNotes() {
     this.selectedNotesEmitter.emit(Array.from(this.selectedNotes));
   }
 }
