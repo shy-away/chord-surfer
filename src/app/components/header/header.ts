@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { MatButton, MatFabButton, MatMiniFabButton } from '@angular/material/button';
+import { MatMiniFabButton } from '@angular/material/button';
 import { MatRipple } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Guide } from '../guide/guide';
@@ -13,7 +13,6 @@ import { MatIcon } from '@angular/material/icon';
     <mat-toolbar>
       <nav>
         <span id="title">{{ title() }}</span>
-        <!-- <span id="spacer"></span> -->
         <button id="guide" matMiniFab matRipple (click)="openDialog()" aria-label="Guide">
           <mat-icon>help</mat-icon>
         </button>
@@ -23,6 +22,10 @@ import { MatIcon } from '@angular/material/icon';
   styles: `
     mat-toolbar {
       background-color: var(--mat-sys-primary-container);
+
+      #title {
+        font-weight: 500;
+      }
 
       > nav {
         display: flex;
