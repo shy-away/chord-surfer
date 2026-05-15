@@ -38,15 +38,18 @@ interface PianoKey {
     </div>
   `,
   styles: `
+    .piano-container, .piano-key {
+      border-radius: 0 0 8px 8px;
+    }
+
     .piano-container {
       display: flex;
       position: relative;
       width: 95%;
       max-width: 500px;
-      height: 200px;
+      height: 150px;
       margin: 20px auto;
       border: 2px solid #333;
-      border-radius: 0 0 8px 8px;
       background: #333;
       overflow: hidden;
     }
@@ -60,8 +63,6 @@ interface PianoKey {
       padding-bottom: 15px;
       font-weight: bold;
       transition: background-color 0.1s;
-
-      border-radius: 0 0 8px 8px;
 
       // resets
       outline: none;
@@ -84,7 +85,7 @@ interface PianoKey {
     .black-key {
       position: absolute;
       top: 0;
-      width: calc(100% / 7 * 0.7); // set black key width to 60% of white key width
+      width: calc(100% / 7 * 0.8);
       height: 60%;
       background: #222;
       color: white;
